@@ -163,24 +163,113 @@ body.auth-view>header.hero,body.auth-view>.wave,body.auth-view>section:not(#acco
 .filebtn:focus-within{outline:3px solid var(--hi);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 
+/* hamburger + drawer */
+.burger{background:transparent;min-height:0;width:44px;height:44px;padding:11px 9px;display:flex;flex-direction:column;justify-content:space-between;border-radius:10px;flex:none}
+.burger span{display:block;height:2.5px;border-radius:2px;background:var(--cream);transition:transform .3s,opacity .3s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.burger:not(:disabled):hover{box-shadow:none;background:rgba(246,240,255,.1)}
+.scrim{position:fixed;inset:0;z-index:15;background:rgba(10,4,20,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.drawer{position:fixed;top:0;left:0;bottom:0;z-index:20;width:min(310px,86vw);background:var(--grad);color:var(--cream);padding:18px 16px;transform:translateX(-104%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;box-shadow:12px 0 40px rgba(10,4,20,.4);display:flex;flex-direction:column;gap:6px}
+body.menu-open .drawer{transform:none;visibility:visible}
+body.menu-open .scrim{opacity:1;visibility:visible}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-weight:700;font-size:19px}
+.drawer .dh button{background:transparent;color:var(--cream);min-height:0;width:40px;height:40px;padding:0;font-size:26px;line-height:1}
+.drawer a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;text-decoration:none;font-size:17px;font-weight:600;transition:background .2s,transform .2s}
+.drawer a:hover,.drawer a:focus-visible{background:rgba(246,240,255,.12);transform:translateX(4px)}
+.drawer a svg{flex:none;opacity:.9}
+.drawer .dfoot{margin-top:auto;font-size:13px;opacity:.75}
+
+/* session topics + video button */
+.topics{margin:0 0 12px}
+.topics b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.topics ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.topics li{position:relative;padding:3px 0 3px 26px;font-size:14px;line-height:1.35;border-bottom:1px dashed var(--line)}
+.topics li:last-child{border-bottom:0}
+.topics li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--hi));color:#fff}
+.vbtn{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 12px;min-height:42px;justify-content:center;background:linear-gradient(135deg,#3d1663,#a0369b);color:#fff;font-size:14px}
+.vbtn svg{flex:none}
+
+/* video player */
+.vid{border:0;padding:0;border-radius:18px;width:min(860px,94vw);background:#12081f;color:#f6f0ff;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.vid::backdrop{background:rgba(10,4,20,.75);backdrop-filter:blur(4px)}
+.stage{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 20% 20%,rgba(209,95,181,.45),transparent 45%),radial-gradient(circle at 85% 80%,rgba(127,216,255,.25),transparent 45%),linear-gradient(135deg,#1c0a33,#3d1663 55%,#6b2a8f);overflow:hidden}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5% 8%;animation:scIn .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes scIn{from{opacity:0;transform:scale(.96) translateY(14px)}}
+.sc .k{font-size:clamp(12px,1.8vw,16px);letter-spacing:.12em;text-transform:uppercase;color:#ff9ad5;margin-bottom:10px}
+.sc h3{font-size:clamp(24px,4.6vw,46px);line-height:1.1;margin:0 0 16px}
+.sc p{font-size:clamp(16px,2.6vw,26px);line-height:1.4;max-width:30ch;margin:0}
+.sc h4{font-size:clamp(18px,3vw,30px);margin:0 0 14px;color:#ff9ad5}
+.sc ol{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:clamp(4px,1vw,10px)}
+.sc ol li{font-size:clamp(14px,2.2vw,22px);display:flex;gap:12px;align-items:center;opacity:0;animation:liIn .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*var(--gap) + .4s)}
+.sc ol li span{flex:none;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;font-size:.8em;font-weight:700;background:linear-gradient(135deg,#b88cff,#ff9ad5);color:#1d1430}
+@keyframes liIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.sc .big{font-size:clamp(34px,7vw,72px);font-weight:700;background:linear-gradient(90deg,#f6f0ff,#ff9ad5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 16px}
+.sc .chips i{font-style:normal;font-size:clamp(12px,1.8vw,16px);padding:4px 12px;border-radius:20px;border:1px solid rgba(246,240,255,.4);background:rgba(246,240,255,.08)}
+.sc svg.spin{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage.paused *{animation-play-state:paused!important}
+.cap{min-height:3.2em;padding:10px 18px;font-size:15px;background:#0d0617;color:#e8dcfa;border-top:1px solid rgba(246,240,255,.08)}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0d0617}
+.vbar button{min-height:38px;padding:0 14px;font-size:14px;background:rgba(246,240,255,.12);color:#f6f0ff}
+.vbar button[aria-pressed=false]{opacity:.6}
+.vprog{flex:1;height:6px;border-radius:6px;background:rgba(246,240,255,.15);overflow:hidden}
+.vprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b88cff,#ff9ad5)}
+.vtime{font-size:13px;font-variant-numeric:tabular-nums;opacity:.8}
+
+/* payment completion */
+.paysteps{display:flex;gap:0;margin:16px 0 4px;counter-reset:ps;flex-wrap:wrap}
+.paysteps li{list-style:none;flex:1;min-width:120px;position:relative;padding:28px 6px 0;text-align:center;font-size:13px;font-weight:600;color:var(--soft)}
+.paysteps li::before{counter-increment:ps;content:counter(ps);position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--line);color:var(--ink);z-index:1}
+.paysteps li::after{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--line)}
+.paysteps li:first-child::after{display:none}
+.paysteps li.on{color:var(--acc)}
+.paysteps li.on::before{content:"✓";background:linear-gradient(135deg,var(--acc),var(--hi));color:#fff}
+.paysteps li.on::after{background:linear-gradient(90deg,var(--acc),var(--hi))}
+.paybox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+#payBtn{min-height:50px;padding:0 26px;font-size:17px;background:linear-gradient(135deg,#5b2a86,#a0369b);color:#fff}
+#payBtn .spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:8px}
+.paid{margin-top:18px;border-radius:18px;padding:22px;background:linear-gradient(135deg,rgba(91,42,134,.10),rgba(160,54,155,.10));border:1.5px solid var(--acc);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@media(max-width:560px){.paid{grid-template-columns:1fr}}
+.paid h3{margin:0 0 4px;font-size:22px}
+.paid dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 14px;font-size:14px}
+.paid dt{color:var(--soft)}.paid dd{margin:0;font-weight:600}
+.check circle{stroke-dasharray:190;stroke-dashoffset:190;animation:draw .7s ease-out forwards}
+.check path{stroke-dasharray:50;stroke-dashoffset:50;animation:draw .45s .6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btnlink{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,#5b2a86,#a0369b);color:#fff;box-shadow:0 8px 22px rgba(91,42,134,.3);transition:transform .2s}
+.btnlink:hover{transform:translateY(-2px)}
+.paidtag{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:20px;background:rgba(246,240,255,.15);font-size:14px;font-weight:600}
+
 /* central dogma diagram */
 .dogma{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
 .dogma svg{width:100%;height:auto;display:block}
 .dogma .flow{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-28}}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.mol g,.dogma .flow,#account .panel{animation:none}.reveal span,.reveal::after{transition:none}.carousel{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.belt{animation:none}.belt [aria-hidden=true]{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.mol g,.dogma .flow,#account .panel,.paid{animation:none}.drawer,.scrim{transition:none}.reveal span,.reveal::after{transition:none}.carousel{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.belt{animation:none}.belt [aria-hidden=true]{display:none}}
 </style>
 </head>
 <body>
 
 <nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   <b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f6f0ff" stroke-width="2"><path d="M6 2c0 6 12 6 12 12s-12 4-12 8M18 2c0 6-12 6-12 12s12 4 12 8"/><path d="M8 6h8M8 18h8" stroke="#ff9ad5"/></svg>Helix Academy</b>
-  <div class="links">
-    <a href="#sessions">Sessions</a><a href="#path">Learning path</a><a href="#account" id="navAuth">Sign in</a><a href="#payment">Payment</a><a href="#certificate">Certificate</a>
-  </div>
   <span id="who">Not signed in</span>
 </nav>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Site menu">
+  <div class="dh"><span>Menu</span><button id="drawerClose" aria-label="Close menu">×</button></div>
+  <a href="#home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Home</a>
+  <a href="#path"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="7" r="2"/></svg>Learning path</a>
+  <a href="#account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="navAuth">Sign in</span></a>
+  <a href="#payment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Payment</a>
+  <a href="#certificate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></svg>Certificate</a>
+  <div class="dfoot">Helix Academy · Bioinformatics studies</div>
+</aside>
 
 <header class="band hero" id="home">
   <svg class="mol" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#f6f0ff" stroke-width="2">
@@ -287,12 +376,29 @@ body.auth-view>header.hero,body.auth-view>.wave,body.auth-view>section:not(#acco
 <section class="band path" id="payment">
   <div class="wrap">
     <h2>Fees and modes of payment</h2>
-    <p>Pick a plan, then choose how you would like to pay.</p>
+    <p>Pick a plan, choose how you would like to pay, then complete your payment to unlock your certificate page.</p>
+    <ol class="paysteps" id="paysteps"><li>Choose plan</li><li>Payment method</li><li>Complete payment</li><li>Certificate</li></ol>
     <div class="plans" id="plans"></div>
     <h3>Mode of payment</h3>
     <div class="methods" id="methods"></div>
     <div id="payinfo" role="status"></div>
-    <p class="muted" style="margin-top:10px">Prices are sample figures. Online checkout is not connected yet, so no card details are collected on this page.</p>
+    <div class="paybox" id="payBox">
+      <button id="payBtn">Complete payment</button>
+      <span class="muted" id="payNote"></span>
+    </div>
+    <div class="paid" id="paidBox" hidden tabindex="-1">
+      <svg class="check" width="84" height="84" viewBox="0 0 64 64" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke="url(#pg)"/><path d="M19 33l9 9 17-19" stroke="url(#pg)"/><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#5b2a86"/><stop offset="1" stop-color="#d15fb5"/></linearGradient></defs></svg>
+      <div>
+        <h3>Payment complete</h3>
+        <p class="muted" style="margin:0">Thank you! Your payment has been recorded.</p>
+        <dl id="paidInfo"></dl>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <a class="btnlink" href="#certificate">Go to your certificate →</a>
+          <button class="ghost" id="payAgain" type="button">Make another payment</button>
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:10px">Prices are sample figures. This is a demo checkout: no money is charged and no card details are collected until a real payment provider is connected.</p>
   </div>
 </section>
 
@@ -332,6 +438,18 @@ body.auth-view>header.hero,body.auth-view>.wave,body.auth-view>section:not(#acco
   </div>
 </footer>
 
+<dialog class="vid" id="vid" aria-labelledby="vidTitle">
+  <div class="stage" id="stage"></div>
+  <div class="cap" id="cap" aria-live="polite"></div>
+  <div class="vbar">
+    <button id="vPlay">Pause</button>
+    <div class="vprog"><i id="vProg"></i></div>
+    <span class="vtime" id="vTime">0:00</span>
+    <button id="vVoice" aria-pressed="true">Voice on</button>
+    <button id="vClose">Close</button>
+  </div>
+  <span id="vidTitle" hidden></span>
+</dialog>
 <script>
 {
 const TRACKS=[
@@ -370,6 +488,41 @@ const M=[
  ['adv','Ethics, data privacy & HPC','Responsible use of genetic data and computing at scale.',['Consent','GDPR','Slurm','Cloud'],6],
  ['adv','Capstone project','Design and present an end-to-end analysis on real data.',['Project','Report','Presentation'],20]
 ].map((m,i)=>({id:'s'+(i+1),t:m[0],name:m[1],d:m[2],tags:m[3],h:m[4]}));
+
+/* key topics per session (same order as M) */
+const TOPICS=`Variables, data types & control flow|Functions and modules|Parsing FASTA & GenBank with Biopython|Working with sequence strings, lists & dictionaries|Interactive analysis in Jupyter notebooks
+R syntax, vectors & data frames|Data wrangling with dplyr|Publication-quality plots with ggplot2|Bioconductor objects: GRanges & SummarizedExperiment|Reproducible reports with R Markdown
+Filesystem navigation & permissions|Pipes, redirection & grep|Text processing with awk and sed|Bash scripts, loops & variables|Working on remote servers with SSH
+Big-O complexity|Dynamic programming (Needleman–Wunsch)|Exact string matching & suffix arrays|Graphs and de Bruijn graphs|Hashing & k-mer counting
+Relational models & schemas|SELECT, JOIN & GROUP BY|Indexes and query speed|Storing variants and annotations|Querying databases from Python and R
+Commits, branches & merges with Git|Collaborating on GitHub|Pipelines with Snakemake & Nextflow|Containers with Docker|Conda environments & reproducibility
+DNA structure & replication|Transcription & RNA processing|The genetic code & translation|Gene regulation|Lab techniques: PCR, cloning & sequencing
+Mendel's laws & inheritance patterns|Mutations and their effects|Linkage & recombination|Pedigree analysis|Genetic variation in populations
+Amino acids & levels of protein structure|Enzyme kinetics (Michaelis–Menten)|Protein folding & misfolding|Metabolic pathways|Electrophoresis & chromatography
+Prokaryotic vs eukaryotic cells|Organelles & membranes|Cell signalling pathways|The cell cycle & checkpoints|Apoptosis & cancer biology
+Probability & distributions|Hypothesis testing & p-values|Linear & logistic regression|Multiple testing & false discovery rate|Experimental design & statistical power
+NCBI GenBank & Entrez searches|Ensembl & genome browsers|UniProt protein records|Protein structures in the PDB|Programmatic access through APIs
+Global vs local alignment|Scoring matrices: BLOSUM & PAM|BLAST searches & E-values|Multiple sequence alignment|Finding conserved regions
+Tree terminology & Newick format|Distance methods: UPGMA & neighbour joining|Maximum likelihood & substitution models|Bootstrap support|Molecular clocks
+Protein structure hierarchy|Viewing structures in PyMOL|AlphaFold predictions & confidence scores|Homology modelling|Molecular docking
+Sequencing technologies & read types|De novo assembly with de Bruijn graphs|Assembly quality: N50 & BUSCO|Gene prediction & annotation|Exploring genomes in a browser
+FASTQ format & quality scores|Quality control & read trimming|Read mapping with BWA|SAM/BAM files & SAMtools|Variant calling with GATK & VCF files
+Experimental design & replicates|Alignment vs pseudo-alignment|Count normalisation|Differential expression with DESeq2|Gene set enrichment analysis
+Single-cell technologies|Quality control & cell filtering|PCA & UMAP|Clustering & cell-type annotation|Trajectory inference
+Mass spectrometry basics|Peptide & protein identification|Label-free & labelled quantification|Metabolite identification|Analysis with MaxQuant & Skyline
+DNA methylation & bisulfite sequencing|Histone modifications|ChIP-seq peak calling with MACS2|ATAC-seq & chromatin accessibility|Integrating epigenomic data
+16S rRNA amplicon sequencing|Shotgun metagenomics|Taxonomic classification with Kraken2|Alpha & beta diversity|Functional profiling of communities
+Allele & genotype frequencies|Hardy–Weinberg equilibrium|Population structure & PCA|GWAS & Manhattan plots|Polygenic risk scores
+Biological networks & graph theory|Pathway databases: KEGG & Reactome|Protein interaction networks with STRING|Network visualisation in Cytoscape|Basics of mathematical modelling
+Supervised vs unsupervised learning|Feature engineering for biological data|Model evaluation & cross-validation|Clustering & dimensionality reduction|Deep learning with PyTorch
+Variant interpretation & ACMG guidelines|ClinVar & clinical databases|Pharmacogenomics|Drug–target interactions|Cheminformatics with RDKit
+Informed consent & data sharing|GDPR & genomic privacy|Working on HPC clusters|Job scheduling with Slurm|Cloud computing for genomics
+Choosing a research question|Finding & preparing real datasets|Building an end-to-end pipeline|Interpreting & visualising results|Writing & presenting your report`.split('\n').map(l=>l.split('|'));
+M.forEach((m,i)=>m.topics=TOPICS[i]);
+
+/* Optional: real intro videos. Add a YouTube/Vimeo embed URL per session id and it replaces the animated explainer,
+   e.g. VIDEOS.s1='https://www.youtube.com/embed/VIDEO_ID' */
+const VIDEOS={};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -420,6 +573,8 @@ function renderGrid(){
  <article class="mod${d.has(m.id)?' done':''}"${dup?' aria-hidden="true" inert':''}>
   <div class="tr">${TRACKS.find(t=>t.id===m.t).name}</div>
   <h3>${m.name}</h3><p>${m.d}</p>
+  <div class="topics"><b>Key topics</b><ol>${m.topics.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+  <button class="vbtn" data-vid="${m.id}"${dup?' tabindex="-1"':''}><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch intro video</button>
   <ul>${m.tags.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="foot"><span>${m.h} hours</span><button data-id="${m.id}"${dup?' tabindex="-1"':''}>${d.has(m.id)?'Completed ✓':'Mark complete'}</button></div>
  </article>`;
@@ -435,6 +590,7 @@ function renderGrid(){
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;renderTabs();renderGrid()});
 
 $('#grid').addEventListener('click',e=>{
+ const v=e.target.closest('button[data-vid]');if(v){openVideo(v.dataset.vid);return}
  const b=e.target.closest('button[data-id]');if(!b)return;
  if(!me){location.hash='account';$('#authMsg').textContent='Sign in first to track your sessions.';$('#email').focus();return}
  const d=done();d.has(b.dataset.id)?d.delete(b.dataset.id):d.add(b.dataset.id);
@@ -465,6 +621,68 @@ $('#authForm').addEventListener('submit',async e=>{
 });
 $('#signOut').onclick=()=>{me=null;store.set('hx_me',null);renderAll()};
 
+/* hamburger menu */
+function setMenu(open){
+ document.body.classList.toggle('menu-open',open);
+ $('#burger').setAttribute('aria-expanded',open);$('#burger').setAttribute('aria-label',open?'Close menu':'Open menu');
+ $('#drawer').inert=!open;
+ if(open)$('#drawer a').focus();
+}
+$('#drawer').inert=true;
+$('#burger').onclick=()=>setMenu(!document.body.classList.contains('menu-open'));
+$('#drawerClose').onclick=()=>{setMenu(false);$('#burger').focus()};
+$('#scrim').onclick=()=>setMenu(false);
+$('#drawer').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){setMenu(false);$('#burger').focus()}});
+
+/* session intro videos */
+const vid=$('#vid'),stage=$('#stage');
+let V=null;
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const say=txt=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();if(!V||!V.voice)return;const u=new SpeechSynthesisUtterance(txt);u.rate=1;u.pitch=1;speechSynthesis.speak(u)};
+const dur=(txt,min)=>Math.max(min,txt.split(/\s+/).length/2.4+1.2);
+function openVideo(id){
+ const m=M.find(x=>x.id===id),track=TRACKS.find(t=>t.id===m.t).name;
+ $('#vidTitle').textContent=m.name+' intro video';
+ if(VIDEOS[id]){
+  stage.innerHTML=`<iframe src="${VIDEOS[id]}" title="${m.name} intro video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  $('#cap').textContent=m.name;V={ext:true};vid.showModal();return;
+ }
+ const helix=`<svg class="spin" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#ff9ad5" stroke-width="1.6"><path d="M6 2c0 6 12 6 12 12s-12 4-12 8M18 2c0 6-12 6-12 12s12 4 12 8"/><path d="M8 6h8M8 18h8" stroke="#b88cff"/></svg>`;
+ const tSay=`In this session you will study: ${m.topics.slice(0,-1).join('; ')}; and ${m.topics.at(-1)}.`;
+ const scenes=[
+  {say:`Welcome to ${m.name}, part of the ${track} track.`,html:`<div class="sc">${helix}<div class="k">${track}</div><h3>${m.name}</h3></div>`},
+  {say:m.d,html:`<div class="sc"><div class="k">Overview</div><p>${m.d}</p></div>`},
+  {say:tSay,html:`<div class="sc"><h4>What you will study</h4><ol style="--gap:GAPs">${m.topics.map((x,i)=>`<li style="--i:${i}"><span>${i+1}</span>${x}</li>`).join('')}</ol></div>`},
+  {say:`You will work hands-on with ${m.tags.join(', ')}. The session takes about ${m.h} hours. Mark it complete when you finish.`,html:`<div class="sc"><div class="big">${m.h} hours</div><div class="chips">${m.tags.map(x=>`<i>${x}</i>`).join('')}</div><p>Hands-on exercises, real datasets and a short quiz.</p></div>`}
+ ];
+ let at=0;for(const sc of scenes){sc.d=dur(sc.say,4);sc.at=at;at+=sc.d}
+ scenes[2].html=scenes[2].html.replace('GAP',((scenes[2].d-1.5)/m.topics.length).toFixed(2));
+ V={scenes,total:at,t:0,idx:-1,playing:true,last:performance.now(),voice:V?V.voice??true:true};
+ $('#vVoice').setAttribute('aria-pressed',V.voice);$('#vVoice').textContent=V.voice?'Voice on':'Voice off';
+ vid.showModal();tick(performance.now());
+}
+function show(i){const sc=V.scenes[i];V.idx=i;stage.innerHTML=sc.html;stage.classList.toggle('paused',!V.playing);$('#cap').textContent=sc.say;say(sc.say)}
+function tick(now){
+ if(!V||V.ext||!vid.open)return;
+ if(V.playing){V.t+=(now-V.last)/1000}
+ V.last=now;
+ if(V.t>=V.total){V.t=V.total;V.playing=false;$('#vPlay').textContent='Replay'}
+ const i=V.scenes.findLastIndex(s=>V.t>=s.at);if(i!==V.idx&&V.t<V.total)show(i);
+ $('#vProg').style.width=(V.t/V.total*100)+'%';$('#vTime').textContent=fmt(V.t)+' / '+fmt(V.total);
+ requestAnimationFrame(tick);
+}
+$('#vPlay').onclick=()=>{
+ if(!V||V.ext)return;
+ if(V.t>=V.total){V.t=0;V.idx=-1;V.playing=true;$('#vPlay').textContent='Pause';V.last=performance.now();return}
+ V.playing=!V.playing;$('#vPlay').textContent=V.playing?'Pause':'Play';stage.classList.toggle('paused',!V.playing);
+ if('speechSynthesis' in window){V.playing?speechSynthesis.resume():speechSynthesis.pause()}
+};
+$('#vVoice').onclick=()=>{if(!V)return;V.voice=!V.voice;$('#vVoice').setAttribute('aria-pressed',V.voice);$('#vVoice').textContent=V.voice?'Voice on':'Voice off';if(!V.voice&&'speechSynthesis' in window)speechSynthesis.cancel();else if(V.scenes&&V.playing)say(V.scenes[V.idx].say)};
+$('#vClose').onclick=()=>vid.close();
+vid.addEventListener('close',()=>{if('speechSynthesis' in window)speechSynthesis.cancel();stage.innerHTML='';if(V)V.playing=false;$('#vPlay').textContent='Pause'});
+vid.addEventListener('click',e=>{if(e.target===vid)vid.close()});
+
 /* page routing: #account is its own page */
 function route(){
  const auth=location.hash==='#account';
@@ -487,11 +705,29 @@ const METHODS=[
  ['inst','Instalments','Spread the full programme over 3 months',ico('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'),'Pay the full programme in three monthly parts of $150, by card or mobile money.']];
 $('#plans').innerHTML=PLANS.map((p,i)=>`<label class="plan"><input type="radio" name="plan" value="${p[0]}" ${i===2?'checked':''}>${p[1]}<strong>${p[2]}</strong><span class="muted">${p[3]}</span></label>`).join('');
 $('#methods').innerHTML=METHODS.map((m,i)=>`<label class="meth"><input type="radio" name="meth" value="${m[0]}" ${i===0?'checked':''}>${m[3]}<span>${m[1]}<small>${m[2]}</small></span></label>`).join('');
+let payOpen=false;
 function renderPay(){
  const p=PLANS.find(x=>x[0]===document.querySelector('[name=plan]:checked').value);
  const m=METHODS.find(x=>x[0]===document.querySelector('[name=meth]:checked').value);
  $('#payinfo').innerHTML=`<strong>${p[1]} · ${p[2]} via ${m[1]}</strong><br>${m[4]}`;
+ const paid=me&&users[me]&&users[me].paid,showPaid=!!paid&&!payOpen;
+ $('#paidBox').hidden=!showPaid;$('#payBox').hidden=showPaid;
+ $('#payNote').textContent=me?`You will pay ${p[2]} for: ${p[1]}.`:'Sign in first to complete your payment.';
+ [...$('#paysteps').children].forEach((li,i)=>li.classList.toggle('on',showPaid?true:i<2));
+ if(showPaid)$('#paidInfo').innerHTML=`<dt>Plan</dt><dd>${esc(paid.plan)}</dd><dt>Amount</dt><dd>${esc(paid.amt)}</dd><dt>Method</dt><dd>${esc(paid.meth)}</dd><dt>Reference</dt><dd>${esc(paid.ref)}</dd><dt>Date</dt><dd>${new Date(paid.date).toLocaleString()}</dd>`;
 }
+$('#payBtn').onclick=()=>{
+ if(!me){location.hash='account';$('#authMsg').textContent='Sign in first to complete your payment.';return}
+ const p=PLANS.find(x=>x[0]===document.querySelector('[name=plan]:checked').value);
+ const m=METHODS.find(x=>x[0]===document.querySelector('[name=meth]:checked').value);
+ const b=$('#payBtn');b.disabled=true;b.innerHTML='<span class="spin"></span>Processing payment…';
+ setTimeout(()=>{
+  users[me].paid={plan:p[1],amt:p[2],meth:m[1],ref:'HX-PAY-'+Date.now().toString(36).toUpperCase(),date:Date.now()};
+  store.set('hx_users',users);payOpen=false;b.disabled=false;b.textContent='Complete payment';
+  renderPay();renderCert();$('#paidBox').focus();
+ },1600);
+};
+$('#payAgain').onclick=()=>{payOpen=true;renderPay()};
 $('#plans').addEventListener('change',renderPay);$('#methods').addEventListener('change',renderPay);renderPay();
 
 /* certificate */
@@ -605,6 +841,7 @@ function renderCert(){
  const n=done().size,all=n===M.length;
  $('#certState').textContent=!me?'Sign in and complete all 28 sessions to unlock your certificate of completion.':all?'Congratulations, you have completed every session. Your certificate is ready.':`You have completed ${n} of 28 sessions. ${28-n} to go before your certificate unlocks.`;
  $('#dlBtn').disabled=!(me&&all&&certName());
+ {const pd=me&&users[me]&&users[me].paid,el=$('#certState');let tag=$('#paidTag');if(!tag){tag=document.createElement('span');tag.id='paidTag';tag.className='paidtag';el.after(tag)}tag.hidden=!pd;tag.textContent=pd?`Payment confirmed ✓ (${pd.ref})`:''}
  drawCert(certName(),me&&all);
 }
 $('#demoBtn').onclick=()=>{if(!me){location.hash='account';$('#authMsg').textContent='Sign in first.';return}users[me].done=M.map(m=>m.id);store.set('hx_users',users);renderAll()};
@@ -627,7 +864,7 @@ function renderAll(){
  $('#trackProg').innerHTML=TRACKS.map(t=>{const ms=M.filter(m=>m.t===t.id),k=ms.filter(m=>d.has(m.id)).length;return `<div style="margin-top:10px;font-size:14px">${t.name} <span class="muted">${k}/${ms.length}</span><div class="bar" style="height:8px;margin:4px 0"><i style="width:${k/ms.length*100}%"></i></div></div>`}).join('');
  $('#navAuth').textContent=signed?'My account':'Sign in';
  if(assetsFor!==me){assetsFor=me;strokes=null;loadAssets()}
- renderGrid();renderCert();
+ renderGrid();renderCert();if(typeof renderPay==='function')renderPay();
 }
 renderTabs();renderAll();
 if(document.fonts)document.fonts.ready.then(renderCert);
