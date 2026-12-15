@@ -136,13 +136,40 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
 .belt .mod{flex:none;width:300px;margin-right:16px}
 @keyframes belt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
+/* sign-in page (own view, shown at #account) */
+body:not(.auth-view) #account{display:none}
+body.auth-view>header.hero,body.auth-view>.wave,body.auth-view>section:not(#account){display:none}
+#account{min-height:calc(100vh - 150px);display:flex;align-items:center;background:radial-gradient(circle at 12% 18%,rgba(160,54,155,.20),transparent 42%),radial-gradient(circle at 88% 85%,rgba(91,42,134,.25),transparent 45%),var(--bg)}
+#account>.wrap{width:100%}
+.authhead{text-align:center;margin:0 auto 28px;max-width:640px}
+.authhead svg{display:block;margin:0 auto 10px}
+.authhead h1{background:linear-gradient(90deg,var(--acc),var(--hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.authhead p{margin-inline:auto;color:var(--soft)}
+.back{display:inline-block;margin-bottom:18px;font-weight:600;color:var(--acc);text-decoration:none}
+.back:hover{text-decoration:underline}
+#account .panel{border-radius:20px;box-shadow:0 24px 60px rgba(91,42,134,.16);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+#account .panel+.panel{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* certificate extras */
+.cert input[type=file]{background:transparent;color:var(--cream);border:1.5px dashed rgba(246,240,255,.55);padding:8px;cursor:pointer}
+.cert input[type=file]::file-selector-button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:6px 12px;margin-right:10px;background:var(--cream);color:var(--black);cursor:pointer}
+.uprow{display:flex;gap:12px;align-items:center}
+.uprow input{flex:1}
+#photoThumb{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--cream);flex:none}
+.sigpad{display:block;width:100%;height:auto;aspect-ratio:10/3;background:#fbf8ff;border-radius:10px;touch-action:none;cursor:crosshair}
+.lbl{font-size:14px;font-weight:600;margin:12px 0 4px}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:0;border-radius:8px;border:1.5px solid currentColor;font-size:16px;cursor:pointer}
+.filebtn:focus-within{outline:3px solid var(--hi);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+
 /* central dogma diagram */
 .dogma{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
 .dogma svg{width:100%;height:auto;display:block}
 .dogma .flow{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-28}}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.mol g,.dogma .flow{animation:none}.reveal span,.reveal::after{transition:none}.carousel{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.belt{animation:none}.belt [aria-hidden=true]{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.mol g,.dogma .flow,#account .panel{animation:none}.reveal span,.reveal::after{transition:none}.carousel{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.belt{animation:none}.belt [aria-hidden=true]{display:none}}
 </style>
 </head>
 <body>
@@ -150,12 +177,12 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
 <nav>
   <b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f6f0ff" stroke-width="2"><path d="M6 2c0 6 12 6 12 12s-12 4-12 8M18 2c0 6-12 6-12 12s12 4 12 8"/><path d="M8 6h8M8 18h8" stroke="#ff9ad5"/></svg>Helix Academy</b>
   <div class="links">
-    <a href="#sessions">Sessions</a><a href="#path">Learning path</a><a href="#account">Sign in</a><a href="#payment">Payment</a><a href="#certificate">Certificate</a>
+    <a href="#sessions">Sessions</a><a href="#path">Learning path</a><a href="#account" id="navAuth">Sign in</a><a href="#payment">Payment</a><a href="#certificate">Certificate</a>
   </div>
   <span id="who">Not signed in</span>
 </nav>
 
-<header class="band hero">
+<header class="band hero" id="home">
   <svg class="mol" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#f6f0ff" stroke-width="2">
     <g><polygon points="120,80 160,103 160,149 120,172 80,149 80,103"/><polygon points="160,149 200,126 240,149 240,195 200,218 160,195"/><line x1="240" y1="149" x2="290" y2="120"/><circle cx="296" cy="117" r="7" fill="#f6f0ff"/><line x1="120" y1="80" x2="120" y2="40"/><circle cx="120" cy="34" r="6"/></g>
     <g><polygon points="980,380 1020,403 1020,449 980,472 940,449 940,403"/><line x1="1020" y1="403" x2="1070" y2="375"/><polygon points="1070,375 1110,398 1110,444 1070,467"/><circle cx="940" cy="403" r="5" fill="#ff9ad5" stroke="none"/><circle cx="1070" cy="375" r="5" fill="#ff9ad5" stroke="none"/></g>
@@ -213,7 +240,14 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
 </section>
 
 <section class="band" id="account">
-  <div class="wrap two">
+  <div class="wrap">
+    <a class="back" href="#home">← Back to home</a>
+    <div class="authhead">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="url(#ag)" stroke-width="2" aria-hidden="true"><defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#5b2a86"/><stop offset="1" stop-color="#d15fb5"/></linearGradient></defs><path d="M6 2c0 6 12 6 12 12s-12 4-12 8M18 2c0 6-12 6-12 12s12 4 12 8"/><path d="M8 6h8M8 18h8"/></svg>
+      <h1>Welcome to Helix Academy</h1>
+      <p>Sign in to track your sessions, pick up where you left off and unlock your certificate.</p>
+    </div>
+  <div class="two">
     <div class="panel">
       <h2 id="authTitle">Learner sign in</h2>
       <div id="authBox">
@@ -233,7 +267,10 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
       </div>
       <div id="profile" hidden>
         <p>Signed in as <strong id="profEmail"></strong></p>
-        <button class="ghost" id="signOut">Sign out</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button onclick="location.hash='sessions'">Browse sessions</button>
+          <button class="ghost" id="signOut">Sign out</button>
+        </div>
       </div>
       <p class="muted">Demo sign-in: your details stay in this browser only and no password is stored as plain text. Connect a real account server before going live.</p>
     </div>
@@ -243,6 +280,7 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
       <div class="bar"><i id="progBar"></i></div>
       <div id="trackProg"></div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -265,6 +303,18 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
       <p id="certState">Complete all 28 sessions to unlock your certificate of completion.</p>
       <label for="certName">Name to print on the certificate</label>
       <input id="certName" autocomplete="name" placeholder="Your full name">
+      <label for="photoIn">Your photo</label>
+      <div class="uprow">
+        <img id="photoThumb" alt="Your uploaded photo" hidden>
+        <input id="photoIn" type="file" accept="image/*">
+      </div>
+      <div class="lbl" id="sigLbl">Your signature: draw it below, or upload an image of it</div>
+      <canvas id="sigPad" class="sigpad" width="1000" height="300" role="img" aria-labelledby="sigLbl"></canvas>
+      <div class="row">
+        <button class="ghost" id="sigClear" type="button">Clear signature</button>
+        <label class="filebtn">Upload signature<input id="sigIn" type="file" accept="image/*" class="sr"></label>
+        <button class="ghost" id="photoClear" type="button">Remove photo</button>
+      </div>
       <div class="row">
         <button id="dlBtn" disabled>Download certificate (PNG)</button>
         <button class="ghost" id="demoBtn">Mark all complete (demo)</button>
@@ -415,6 +465,16 @@ $('#authForm').addEventListener('submit',async e=>{
 });
 $('#signOut').onclick=()=>{me=null;store.set('hx_me',null);renderAll()};
 
+/* page routing: #account is its own page */
+function route(){
+ const auth=location.hash==='#account';
+ document.body.classList.toggle('auth-view',auth);
+ if(auth){scrollTo(0,0);return}
+ let t=null;try{t=location.hash&&document.querySelector(location.hash)}catch(e){}
+ if(t)t.scrollIntoView();
+}
+addEventListener('hashchange',route);route();
+
 /* payment */
 const PLANS=[['single','Single session','$25','per session'],['track','One track','$120','about 6 sessions'],['full','Full programme','$450','all 28 sessions + certificate']];
 const ico=p=>`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${p}</svg>`;
@@ -436,28 +496,108 @@ $('#plans').addEventListener('change',renderPay);$('#methods').addEventListener(
 
 /* certificate */
 const cv=document.createElement('canvas');cv.width=1600;cv.height=1130;
+let photoImg=null,sigImg=null,assetsFor;
+const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 function drawCert(name,complete){
- const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+ const c=cv.getContext('2d'),W=cv.width,H=cv.height,F=' Literata, Georgia, serif',P=Math.PI*2;
  c.fillStyle='#fbf8ff';c.fillRect(0,0,W,H);
  c.strokeStyle='#3d1663';c.lineWidth=18;c.strokeRect(40,40,W-80,H-80);
  c.strokeStyle='#a0369b';c.lineWidth=3;c.strokeRect(78,78,W-156,H-156);
  c.lineWidth=5;
- for(const s of [1,-1]){c.beginPath();for(let x=180;x<=W-180;x+=8){const y=980+s*28*Math.sin((x-180)/70);x===180?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle=s>0?'#3d1663':'#a0369b';c.stroke()}
- c.textAlign='center';c.fillStyle='#a0369b';
- c.font='600 40px Literata, Georgia, serif';c.fillText('Helix Academy',W/2,220);
- c.fillStyle='#1d1430';c.font='700 84px Literata, Georgia, serif';c.fillText('Certificate of Completion',W/2,340);
- c.font='400 34px Literata, Georgia, serif';c.fillStyle='#5d5472';c.fillText('This certifies that',W/2,450);
- c.fillStyle='#3d1663';c.font='italic 700 76px Literata, Georgia, serif';c.fillText(name||'Your name',W/2,560);
- c.fillStyle='#1d1430';c.fillRect(W/2-380,590,760,2);
- c.fillStyle='#5d5472';c.font='400 32px Literata, Georgia, serif';
- c.fillText('has successfully completed all 28 sessions of the',W/2,670);
- c.fillStyle='#1d1430';c.font='600 40px Literata, Georgia, serif';c.fillText('Bioinformatics Studies Programme',W/2,730);
- c.fillStyle='#5d5472';c.font='400 28px Literata, Georgia, serif';
- const t=new Date();c.fillText(`${M.reduce((a,m)=>a+m.h,0)} study hours · Issued ${t.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}`,W/2,800);
- c.fillText('Certificate ID '+(me?('HX-'+t.getFullYear()+'-'+Math.abs([...me].reduce((a,ch)=>(a*33+ch.charCodeAt(0))|0,7)).toString(36).toUpperCase()):'HX-PREVIEW'),W/2,850);
- if(!complete){c.save();c.translate(W/2,H/2);c.rotate(-0.35);c.fillStyle='rgba(91,42,134,.10)';c.font='700 200px Literata, Georgia, serif';c.fillText('PREVIEW',0,60);c.restore()}
+ for(const s of [1,-1]){c.beginPath();for(let x=180;x<=W-180;x+=8){const y=1012+s*16*Math.sin((x-180)/70);x===180?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle=s>0?'#3d1663':'#a0369b';c.stroke()}
+ c.textAlign='center';
+ c.fillStyle='#a0369b';c.font='600 38px'+F;c.fillText('Helix Academy',W/2,165);
+ c.fillStyle='#1d1430';c.font='700 78px'+F;c.fillText('Certificate of Completion',W/2,255);
+ // photo
+ const px=W/2,py=388,pr=86;
+ c.save();c.beginPath();c.arc(px,py,pr,0,P);c.clip();
+ if(photoImg){const k=Math.max(2*pr/photoImg.width,2*pr/photoImg.height),w=photoImg.width*k,h=photoImg.height*k;c.drawImage(photoImg,px-w/2,py-h/2,w,h)}
+ else{c.fillStyle='#efe6fb';c.fillRect(px-pr,py-pr,2*pr,2*pr);c.fillStyle='#cdb6ea';c.beginPath();c.arc(px,py-22,30,0,P);c.fill();c.beginPath();c.ellipse(px,py+62,58,44,0,0,P);c.fill()}
+ c.restore();
+ c.lineWidth=6;c.strokeStyle='#3d1663';c.beginPath();c.arc(px,py,pr,0,P);c.stroke();
+ c.lineWidth=2;c.strokeStyle='#a0369b';c.beginPath();c.arc(px,py,pr+11,0,P);c.stroke();
+ // text
+ c.fillStyle='#5d5472';c.font='400 30px'+F;c.fillText('This certifies that',W/2,535);
+ c.fillStyle='#3d1663';c.font='italic 700 70px'+F;c.fillText(name||'Your name',W/2,618);
+ c.fillStyle='#1d1430';c.fillRect(W/2-380,642,760,2);
+ c.fillStyle='#5d5472';c.font='400 30px'+F;c.fillText('has successfully completed all 28 sessions of the',W/2,700);
+ c.fillStyle='#1d1430';c.font='600 38px'+F;c.fillText('Bioinformatics Studies Programme',W/2,752);
+ const t=new Date(),id=me?('HX-'+t.getFullYear()+'-'+Math.abs([...me].reduce((a,ch)=>(a*33+ch.charCodeAt(0))|0,7)).toString(36).toUpperCase()):'HX-PREVIEW';
+ c.fillStyle='#5d5472';c.font='400 25px'+F;c.fillText(`${M.reduce((a,m)=>a+m.h,0)} study hours · Certificate ID ${id}`,W/2,798);
+ // signature block (left)
+ const sx=470,ly=935;
+ if(sigImg){const k=Math.min(380/sigImg.width,115/sigImg.height),w=sigImg.width*k,h=sigImg.height*k;c.drawImage(sigImg,sx-w/2,ly-8-h,w,h)}
+ c.fillStyle='#1d1430';c.fillRect(sx-180,ly,360,2);
+ c.fillStyle='#5d5472';c.font='400 24px'+F;c.fillText('Signature',sx,ly+34);
+ // date block (right)
+ const dx=W-470;
+ c.fillStyle='#3d1663';c.font='italic 600 32px'+F;c.fillText(t.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),dx,ly-16);
+ c.fillStyle='#1d1430';c.fillRect(dx-180,ly,360,2);
+ c.fillStyle='#5d5472';c.font='400 24px'+F;c.fillText('Date of issue',dx,ly+34);
+ // seal (centre)
+ const g=c.createLinearGradient(W/2-60,0,W/2+60,0);g.addColorStop(0,'#3d1663');g.addColorStop(1,'#a0369b');
+ c.fillStyle=g;c.beginPath();for(let i=0;i<48;i++){const a=i/48*P,r=i%2?62:70;c.lineTo(W/2+r*Math.cos(a),ly-20+r*Math.sin(a))}c.closePath();c.fill();
+ c.strokeStyle='#fbf8ff';c.lineWidth=2;c.beginPath();c.arc(W/2,ly-20,50,0,P);c.stroke();
+ c.fillStyle='#fbf8ff';c.font='700 34px'+F;c.fillText('HX',W/2,ly-8);
+ if(!complete){c.save();c.translate(W/2,H/2);c.rotate(-0.35);c.fillStyle='rgba(91,42,134,.10)';c.font='700 200px'+F;c.fillText('PREVIEW',0,60);c.restore()}
  $('#certImg').src=cv.toDataURL('image/png');
 }
+
+/* photo + signature (kept per learner in this browser) */
+const guest={};
+const bag=()=>me&&users[me]?users[me]:guest;
+function saveBag(){if(me)store.set('hx_users',users)}
+function shrink(file,maxW,maxH,square){return new Promise((res,rej)=>{
+ const i=new Image();i.onload=()=>{
+  const cc=document.createElement('canvas');let sx=0,sy=0,sw=i.width,sh=i.height;
+  if(square){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}
+  const k=Math.min(1,maxW/sw,maxH/sh);cc.width=Math.round(sw*k);cc.height=Math.round(sh*k);
+  cc.getContext('2d').drawImage(i,sx,sy,sw,sh,0,0,cc.width,cc.height);URL.revokeObjectURL(i.src);
+  res(square?cc.toDataURL('image/jpeg',.85):cc.toDataURL('image/png'));
+ };i.onerror=rej;i.src=URL.createObjectURL(file)})}
+async function loadAssets(){
+ const b=bag();[photoImg,sigImg]=await Promise.all([loadImg(b.photo),loadImg(b.sig)]);
+ $('#photoThumb').hidden=!b.photo;if(b.photo)$('#photoThumb').src=b.photo;
+ paintPad();renderCert();
+}
+$('#photoIn').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{bag().photo=await shrink(f,420,420,true);saveBag();loadAssets()}catch(err){$('#certMsg').textContent='That file could not be read as an image.'}
+});
+$('#photoClear').onclick=()=>{delete bag().photo;$('#photoIn').value='';saveBag();loadAssets()};
+const pad=$('#sigPad'),pc=pad.getContext('2d');
+function paintPad(){
+ pc.clearRect(0,0,pad.width,pad.height);
+ pc.strokeStyle='#d8cbee';pc.lineWidth=2;pc.beginPath();pc.moveTo(60,240);pc.lineTo(pad.width-60,240);pc.stroke();
+ if(sigImg){const k=Math.min((pad.width-80)/sigImg.width,(pad.height-40)/sigImg.height),w=sigImg.width*k,h=sigImg.height*k;pc.drawImage(sigImg,(pad.width-w)/2,(pad.height-h)/2,w,h)}
+ else{pc.fillStyle='#b3a8c9';pc.font='italic 30px Literata, Georgia, serif';pc.textAlign='center';pc.fillText('Sign here',pad.width/2,215)}
+}
+let drawing=false,strokes=null;
+const pt=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
+pad.addEventListener('pointerdown',e=>{
+ if(!strokes){
+  strokes=document.createElement('canvas');strokes.width=pad.width;strokes.height=pad.height;
+  if(sigImg){const k=Math.min((pad.width-80)/sigImg.width,(pad.height-40)/sigImg.height),w=sigImg.width*k,h=sigImg.height*k;strokes.getContext('2d').drawImage(sigImg,(pad.width-w)/2,(pad.height-h)/2,w,h)}
+  pc.clearRect(0,0,pad.width,pad.height);pc.strokeStyle='#d8cbee';pc.lineWidth=2;pc.beginPath();pc.moveTo(60,240);pc.lineTo(pad.width-60,240);pc.stroke();pc.drawImage(strokes,0,0);
+ }
+ drawing=true;pad.setPointerCapture(e.pointerId);const[x,y]=pt(e);
+ for(const k of [pc,strokes.getContext('2d')]){k.strokeStyle='#1d1430';k.lineWidth=5;k.lineCap=k.lineJoin='round';k.beginPath();k.moveTo(x,y)}
+});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);for(const k of [pc,strokes.getContext('2d')]){k.lineTo(x,y);k.stroke()}});
+const endStroke=()=>{if(!drawing)return;drawing=false;
+ // crop transparent edges so the signature sits neatly on the certificate
+ const sc=strokes.getContext('2d'),d=sc.getImageData(0,0,strokes.width,strokes.height).data;let x0=1e9,y0=1e9,x1=-1,y1=-1;
+ for(let y=0;y<strokes.height;y+=2)for(let x=0;x<strokes.width;x+=2)if(d[(y*strokes.width+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return;const o=document.createElement('canvas');o.width=x1-x0+12;o.height=y1-y0+12;o.getContext('2d').drawImage(strokes,x0-6,y0-6,o.width,o.height,0,0,o.width,o.height);
+ bag().sig=o.toDataURL('image/png');saveBag();loadImg(bag().sig).then(i=>{sigImg=i;renderCert()});
+};
+pad.addEventListener('pointerup',endStroke);pad.addEventListener('pointercancel',endStroke);
+$('#sigClear').onclick=()=>{delete bag().sig;strokes=null;sigImg=null;saveBag();paintPad();renderCert()};
+$('#sigIn').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{bag().sig=await shrink(f,800,260,false);strokes=null;saveBag();loadAssets()}catch(err){$('#certMsg').textContent='That file could not be read as an image.'}
+ e.target.value='';
+});
 let dl=null;
 const certName=()=>$('#certName').value.trim()||(me&&users[me]&&users[me].name)||'';
 $('#certName').addEventListener('input',()=>{if(me){users[me].name=$('#certName').value.trim();store.set('hx_users',users)}renderCert()});
@@ -485,6 +625,8 @@ function renderAll(){
  $('#progTxt').textContent=`${d.size} of ${M.length} sessions completed`;
  $('#progBar').style.width=(d.size/M.length*100)+'%';
  $('#trackProg').innerHTML=TRACKS.map(t=>{const ms=M.filter(m=>m.t===t.id),k=ms.filter(m=>d.has(m.id)).length;return `<div style="margin-top:10px;font-size:14px">${t.name} <span class="muted">${k}/${ms.length}</span><div class="bar" style="height:8px;margin:4px 0"><i style="width:${k/ms.length*100}%"></i></div></div>`}).join('');
+ $('#navAuth').textContent=signed?'My account':'Sign in';
+ if(assetsFor!==me){assetsFor=me;strokes=null;loadAssets()}
  renderGrid();renderCert();
 }
 renderTabs();renderAll();
