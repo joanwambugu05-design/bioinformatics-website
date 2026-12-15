@@ -129,18 +129,12 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
 .reveal.in span{opacity:1;transform:none;filter:none}
 .reveal.in::after{transform:scaleX(1)}
 
-/* carousel */
-.carousel{position:relative}
-.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 18px;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.track::-webkit-scrollbar{display:none}
-.track .mod{scroll-snap-align:start}
-.cbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:24px;line-height:1;background:var(--acc);color:var(--acc-ink);box-shadow:0 6px 18px rgba(91,42,134,.35)}
-.cbtn:not(:disabled):hover{transform:translateY(-50%) scale(1.08)}
-.cbtn.prev{left:-14px}.cbtn.next{right:-14px}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
-.dots button{width:10px;height:10px;min-height:0;padding:0;border-radius:10px;background:var(--line);transition:width .3s,background .3s}
-.dots button[aria-current=true]{width:28px;background:linear-gradient(90deg,var(--acc),var(--hi))}
-.dots button:hover{transform:none;box-shadow:none}
+/* two-row marquee */
+.carousel{display:grid;gap:18px;padding:8px 0 14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.belt{display:flex;width:max-content;animation:belt var(--dur,60s) linear infinite}
+.belt.rev{animation-direction:reverse}
+.belt .mod{flex:none;width:300px;margin-right:16px}
+@keyframes belt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* central dogma diagram */
 .dogma{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
@@ -148,7 +142,7 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
 .dogma .flow{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-28}}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.mol g,.dogma .flow{animation:none}.reveal span,.reveal::after{transition:none}.track{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.mol g,.dogma .flow{animation:none}.reveal span,.reveal::after{transition:none}.carousel{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.belt{animation:none}.belt [aria-hidden=true]{display:none}}
 </style>
 </head>
 <body>
@@ -189,12 +183,7 @@ h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-cl
     <h2 class="reveal" id="sessTitle">Sessions offered</h2>
     <p>Every session combines short lectures, hands-on exercises with real datasets and a quiz. Sign in to mark sessions as completed.</p>
     <div class="tabs" id="tabs" role="toolbar" aria-label="Filter by track"></div>
-    <div class="carousel">
-      <button class="cbtn prev" id="cPrev" aria-label="Previous sessions">‹</button>
-      <div class="track" id="grid" tabindex="0" aria-label="Sessions carousel"></div>
-      <button class="cbtn next" id="cNext" aria-label="Next sessions">›</button>
-    </div>
-    <div class="dots" id="dots" aria-label="Carousel pages"></div>
+    <div class="carousel" id="grid" aria-label="Sessions"></div>
   </div>
 </section>
 
@@ -377,43 +366,24 @@ function renderTabs(){
 }
 function renderGrid(){
  const d=done();
- $('#grid').innerHTML=M.filter(m=>filter==='all'||m.t===filter).map(m=>`
- <article class="mod${d.has(m.id)?' done':''}">
+ const card=(m,dup)=>`
+ <article class="mod${d.has(m.id)?' done':''}"${dup?' aria-hidden="true" inert':''}>
   <div class="tr">${TRACKS.find(t=>t.id===m.t).name}</div>
   <h3>${m.name}</h3><p>${m.d}</p>
   <ul>${m.tags.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="foot"><span>${m.h} hours</span><button data-id="${m.id}">${d.has(m.id)?'Completed ✓':'Mark complete'}</button></div>
- </article>`).join('');
- renderDots();
+  <div class="foot"><span>${m.h} hours</span><button data-id="${m.id}"${dup?' tabindex="-1"':''}>${d.has(m.id)?'Completed ✓':'Mark complete'}</button></div>
+ </article>`;
+ const list=M.filter(m=>filter==='all'||m.t===filter);
+ const rows=[list.filter((_,i)=>i%2===0),list.filter((_,i)=>i%2===1)].filter(r=>r.length);
+ $('#grid').innerHTML=rows.map((r,ri)=>{
+  const k=Math.max(1,Math.ceil(5/r.length));            // repeat short rows so the belt always fills the screen
+  const set=Array.from({length:k},(_,j)=>r.map(m=>card(m,j>0)).join('')).join('');
+  const copy=Array.from({length:k},()=>r.map(m=>card(m,true)).join('')).join('');
+  return `<div class="belt${ri?' rev':''}" style="--dur:${r.length*k*7}s">${set}${copy}</div>`;
+ }).join('');
 }
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;renderTabs();renderGrid();$('#grid').scrollTo({left:0})});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;renderTabs();renderGrid()});
 
-/* carousel */
-const trk=$('#grid');
-const cardW=()=>{const c=trk.querySelector('.mod');return c?c.offsetWidth+16:300};
-const pages=()=>Math.max(1,Math.ceil((trk.scrollWidth-4)/trk.clientWidth));
-function slide(dir){
- const max=trk.scrollWidth-trk.clientWidth-2;
- if(dir>0&&trk.scrollLeft>=max)trk.scrollTo({left:0});
- else if(dir<0&&trk.scrollLeft<=2)trk.scrollTo({left:trk.scrollWidth});
- else trk.scrollBy({left:dir*cardW()});
-}
-function renderDots(){
- const n=pages(),cur=Math.round(trk.scrollLeft/Math.max(1,trk.scrollWidth-trk.clientWidth)*(n-1))||0;
- $('#dots').innerHTML=n<2?'':Array.from({length:n},(_,i)=>`<button data-p="${i}" aria-label="Page ${i+1}" aria-current="${i===cur}"></button>`).join('');
-}
-$('#cPrev').onclick=()=>slide(-1);$('#cNext').onclick=()=>slide(1);
-$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=pages();trk.scrollTo({left:(trk.scrollWidth-trk.clientWidth)*(+b.dataset.p)/Math.max(1,n-1)})});
-trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();slide(1)}if(e.key==='ArrowLeft'){e.preventDefault();slide(-1)}});
-let dotT;trk.addEventListener('scroll',()=>{clearTimeout(dotT);dotT=setTimeout(renderDots,80)});
-addEventListener('resize',renderDots);
-let paused=false,carVis=false;
-const car=$('.carousel');
-car.addEventListener('mouseenter',()=>paused=true);car.addEventListener('mouseleave',()=>paused=false);
-car.addEventListener('focusin',()=>paused=true);car.addEventListener('focusout',()=>paused=false);
-trk.addEventListener('touchstart',()=>paused=true,{passive:true});trk.addEventListener('touchend',()=>setTimeout(()=>paused=false,4000));
-new IntersectionObserver(e=>{carVis=e[0].isIntersecting}).observe(car);
-setInterval(()=>{if(!paused&&carVis&&!RM.matches&&!document.hidden)slide(1)},3500);
 $('#grid').addEventListener('click',e=>{
  const b=e.target.closest('button[data-id]');if(!b)return;
  if(!me){location.hash='account';$('#authMsg').textContent='Sign in first to track your sessions.';$('#email').focus();return}
