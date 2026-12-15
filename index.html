@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--cream:#f3ead6;--black:#121110;--bg:light-dark(#f8f2e4,#0d0c0b);--ink:light-dark(#141210,#f3ead6);--soft:light-dark(#5c5546,#b9ae96);--line:light-dark(#ddd2b9,#2f2b24);--card:light-dark(#efe5cf,#181614);--acc:light-dark(#121110,#f3ead6);--acc-ink:light-dark(#f3ead6,#121110);--deep:light-dark(#121110,#1b1916);--tan:light-dark(#8c6d3b,#cdb383)}
+:root{color-scheme:light dark;--cream:#f6f0ff;--black:#1d1430;--bg:light-dark(#fbf8ff,#0f0a18);--ink:light-dark(#1d1430,#ece6f7);--soft:light-dark(#5d5472,#b3a8c9);--line:light-dark(#e4dbf2,#2d2340);--card:light-dark(#f4eefc,#181126);--acc:light-dark(#5b2a86,#c39bff);--acc-ink:light-dark(#ffffff,#1a0f2a);--deep:#2a1145;--hi:light-dark(#a0369b,#ff9ad5);--grad:linear-gradient(135deg,#1c0a33 0%,#3d1663 48%,#7a2f96 100%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -23,13 +23,13 @@ button,input,select{font:inherit;font-size:16px}
 button{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:600;cursor:pointer}
 button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 input{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .muted{color:var(--soft);font-size:14px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--cream);border-bottom:1px solid #2f2b24;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(28,10,51,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);border-bottom:1px solid rgba(195,155,255,.25);display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
 nav b{font-size:19px;margin-right:auto;display:flex;align-items:center;gap:8px}
 nav .links{display:flex;gap:18px;overflow-x:auto}
 nav .links a{text-decoration:none;font-size:15px;opacity:.9;flex:none}
@@ -37,10 +37,10 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 #who{font-size:14px;opacity:.9}
 
 /* hero */
-.hero{background:var(--deep);color:var(--cream);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.hero p{font-size:18px;color:#d9cfb8}
+.hero{background:var(--grad);position:relative;overflow:hidden;isolation:isolate;color:var(--cream);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero p{font-size:18px;color:#dccff0}
 .hero .stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
-.hero .stats div{font-size:14px;color:#cbbfa5}
+.hero .stats div{font-size:14px;color:#c9b8e6}
 .hero .stats strong{display:block;font-size:32px;color:var(--cream);line-height:1.1}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero button,.cert button{background:var(--cream);color:var(--black)}
@@ -52,9 +52,8 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 22px;padding-bottom:4px}
 .tabs button{flex:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
-.mod .tr{font-size:13px;color:var(--tan);letter-spacing:.02em;font-weight:600}
+.mod .tr{font-size:13px;color:var(--hi);letter-spacing:.02em;font-weight:600}
 .mod p{font-size:15px;color:var(--soft);margin:.2em 0 .7em}
 .mod ul{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .mod li{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;background:var(--bg)}
@@ -67,7 +66,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .path{background:var(--card)}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
 .steps div{border-top:4px solid var(--acc);padding-top:10px}
-.steps div:last-child{border-color:var(--tan)}
+.steps div:last-child{border-color:var(--hi)}
 .steps strong{display:block;font-size:17px}
 .steps span{font-size:14px;color:var(--soft)}
 @media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
@@ -79,7 +78,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .switch{display:flex;gap:6px;margin-bottom:6px}
 .switch button{flex:1;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 .switch button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.msg{min-height:1.5em;font-size:14px;margin-top:10px;color:var(--tan)}
+.msg{min-height:1.5em;font-size:14px;margin-top:10px;color:var(--hi)}
 .bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
 .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
@@ -98,22 +97,64 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 #payinfo{background:var(--card);border-radius:10px;padding:14px;font-size:15px}
 
 /* certificate */
-.cert{background:var(--deep);color:var(--cream)}
+.cert{background:var(--grad);color:var(--cream)}
 .cert .two{align-items:center}
-.cert p{color:#d9cfb8}
+.cert p{color:#dccff0}
 .cert input{background:var(--cream);color:var(--black);border-color:var(--cream)}
 .cert label{color:var(--cream)}
 #certImg{width:100%;border-radius:8px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .cert .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-footer{background:#0a0908;color:#b9ae96;font-size:14px}
+footer{background:#140a22;color:#b3a8c9;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+/* fancy touches */
+button{transition:transform .2s,box-shadow .2s,filter .2s}
+button:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,42,134,.28)}
+h2{background:linear-gradient(90deg,var(--ink),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.hero h2,.cert h2{background:none;color:inherit}
+.hero>*:not(.mol){position:relative;z-index:1}
+.mol{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.18}
+.mol g{animation:float 14s ease-in-out infinite alternate}
+.mol g:nth-child(2){animation-duration:18s;animation-delay:-6s}
+.mol g:nth-child(3){animation-duration:22s;animation-delay:-11s}
+@keyframes float{to{transform:translate(18px,-26px) rotate(8deg)}}
+.wave{display:block;width:100%;height:60px;margin-top:-1px;background:var(--bg)}
+.mod{transition:transform .25s,box-shadow .25s,border-color .25s}
+.mod:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(91,42,134,.18);border-color:var(--acc)}
+.mod{background:linear-gradient(160deg,var(--card),var(--bg))}
+
+/* title reveal */
+.reveal{position:relative;padding-bottom:10px;background:none}
+.reveal span{display:inline-block;opacity:0;transform:translateY(.7em) rotate(8deg);filter:blur(4px);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.25,1.3),filter .6s;transition-delay:calc(var(--i)*45ms);background:linear-gradient(90deg,var(--ink),var(--acc),var(--hi));background-size:var(--w) 100%;background-position:calc(var(--i)*-1em) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.reveal::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--hi));transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) .5s}
+.reveal.in span{opacity:1;transform:none;filter:none}
+.reveal.in::after{transform:scaleX(1)}
+
+/* carousel */
+.carousel{position:relative}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 4px 18px;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.track::-webkit-scrollbar{display:none}
+.track .mod{scroll-snap-align:start}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:24px;line-height:1;background:var(--acc);color:var(--acc-ink);box-shadow:0 6px 18px rgba(91,42,134,.35)}
+.cbtn:not(:disabled):hover{transform:translateY(-50%) scale(1.08)}
+.cbtn.prev{left:-14px}.cbtn.next{right:-14px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots button{width:10px;height:10px;min-height:0;padding:0;border-radius:10px;background:var(--line);transition:width .3s,background .3s}
+.dots button[aria-current=true]{width:28px;background:linear-gradient(90deg,var(--acc),var(--hi))}
+.dots button:hover{transform:none;box-shadow:none}
+
+/* central dogma diagram */
+.dogma{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.dogma svg{width:100%;height:auto;display:block}
+.dogma .flow{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}.mol g,.dogma .flow{animation:none}.reveal span,.reveal::after{transition:none}.track{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <nav>
-  <b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3ead6" stroke-width="2"><path d="M6 2c0 6 12 6 12 12s-12 4-12 8M18 2c0 6-12 6-12 12s12 4 12 8"/><path d="M8 6h8M8 18h8" stroke="#cdb383"/></svg>Helix Academy</b>
+  <b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f6f0ff" stroke-width="2"><path d="M6 2c0 6 12 6 12 12s-12 4-12 8M18 2c0 6-12 6-12 12s12 4 12 8"/><path d="M8 6h8M8 18h8" stroke="#ff9ad5"/></svg>Helix Academy</b>
   <div class="links">
     <a href="#sessions">Sessions</a><a href="#path">Learning path</a><a href="#account">Sign in</a><a href="#payment">Payment</a><a href="#certificate">Certificate</a>
   </div>
@@ -121,6 +162,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </nav>
 
 <header class="band hero">
+  <svg class="mol" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#f6f0ff" stroke-width="2">
+    <g><polygon points="120,80 160,103 160,149 120,172 80,149 80,103"/><polygon points="160,149 200,126 240,149 240,195 200,218 160,195"/><line x1="240" y1="149" x2="290" y2="120"/><circle cx="296" cy="117" r="7" fill="#f6f0ff"/><line x1="120" y1="80" x2="120" y2="40"/><circle cx="120" cy="34" r="6"/></g>
+    <g><polygon points="980,380 1020,403 1020,449 980,472 940,449 940,403"/><line x1="1020" y1="403" x2="1070" y2="375"/><polygon points="1070,375 1110,398 1110,444 1070,467"/><circle cx="940" cy="403" r="5" fill="#ff9ad5" stroke="none"/><circle cx="1070" cy="375" r="5" fill="#ff9ad5" stroke="none"/></g>
+    <g><circle cx="560" cy="520" r="5" fill="#f6f0ff"/><line x1="560" y1="520" x2="610" y2="490"/><circle cx="616" cy="486" r="9"/><line x1="622" y1="490" x2="670" y2="520"/><circle cx="676" cy="524" r="5" fill="#f6f0ff"/><circle cx="1080" cy="80" r="40"/><circle cx="1080" cy="80" r="14" fill="#ff9ad5" stroke="none" opacity=".7"/></g>
+  </svg>
   <div>
     <h1>Bioinformatics studies, from first script to genome analysis</h1>
     <p>Learn the programming, biology and tools behind modern life science. Work through 28 sessions at your own pace, track your progress and earn a certificate when you finish.</p>
@@ -136,13 +182,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <svg id="helix" viewBox="0 0 600 360" role="img" aria-label="DNA double helix with labelled base pairs"></svg>
 </header>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#3d1663"/><stop offset="1" stop-color="#7a2f96"/></linearGradient></defs><path d="M0 0h1440v20c-180 30-360 40-540 20S540 0 360 20 90 50 0 30z" fill="url(#wg)"/></svg>
 
 <section class="band" id="sessions">
   <div class="wrap">
-    <h2>Sessions offered</h2>
+    <h2 class="reveal" id="sessTitle">Sessions offered</h2>
     <p>Every session combines short lectures, hands-on exercises with real datasets and a quiz. Sign in to mark sessions as completed.</p>
     <div class="tabs" id="tabs" role="toolbar" aria-label="Filter by track"></div>
-    <div class="grid" id="grid"></div>
+    <div class="carousel">
+      <button class="cbtn prev" id="cPrev" aria-label="Previous sessions">‹</button>
+      <div class="track" id="grid" tabindex="0" aria-label="Sessions carousel"></div>
+      <button class="cbtn next" id="cNext" aria-label="Next sessions">›</button>
+    </div>
+    <div class="dots" id="dots" aria-label="Carousel pages"></div>
   </div>
 </section>
 
@@ -151,6 +203,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Suggested learning path</h2>
     <p>Take the tracks in order, or jump in where your background already covers the basics.</p>
     <div class="steps" id="steps"></div>
+    <figure class="dogma" style="margin-inline:0">
+      <svg viewBox="0 0 900 170" role="img" aria-label="Central dogma: DNA is transcribed to RNA, which is translated to protein">
+        <defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#5b2a86"/><stop offset="1" stop-color="#d15fb5"/></linearGradient></defs>
+        <g fill="none" stroke-width="4" stroke-linecap="round">
+          <path d="M40 60q22-28 44 0t44 0 44 0" stroke="#5b2a86"/><path d="M40 100q22 28 44 0t44 0 44 0" stroke="#a0369b"/>
+          <g stroke="#b39ad6" stroke-width="3"><line x1="51" y1="68" x2="51" y2="92"/><line x1="95" y1="68" x2="95" y2="92"/><line x1="139" y1="68" x2="139" y2="92"/><line x1="73" y1="56" x2="73" y2="104"/><line x1="117" y1="56" x2="117" y2="104"/><line x1="161" y1="56" x2="161" y2="104"/></g>
+          <path class="flow" d="M200 80h150" stroke="url(#dg)"/>
+          <path d="M380 80q20-26 40 0t40 0 40 0 40 0" stroke="#a0369b"/>
+          <path class="flow" d="M560 80h150" stroke="url(#dg)"/>
+        </g>
+        <g fill="url(#dg)"><circle cx="745" cy="80" r="16"/><circle cx="778" cy="62" r="13"/><circle cx="805" cy="88" r="15"/><circle cx="838" cy="70" r="12"/><circle cx="770" cy="105" r="11"/></g>
+        <path d="M350 80l-12-8v16zM710 80l-12-8v16z" fill="#d15fb5"/>
+        <g font-family="Literata, Georgia, serif" font-size="17" font-weight="700" fill="currentColor" text-anchor="middle"><text x="105" y="150">DNA</text><text x="460" y="150">mRNA</text><text x="790" y="150">Protein</text></g>
+        <g font-family="Literata, Georgia, serif" font-size="14" fill="#a0369b" text-anchor="middle" font-style="italic"><text x="275" y="62">transcription</text><text x="635" y="62">translation</text></g>
+      </svg>
+      <figcaption class="muted" style="text-align:center;margin-top:6px">The central dogma of molecular biology: the thread that runs through every track.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -211,7 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <button id="dlBtn" disabled>Download certificate (PNG)</button>
         <button class="ghost" id="demoBtn">Mark all complete (demo)</button>
       </div>
-      <div class="msg" id="certMsg" role="status" style="color:#f3ead6"></div>
+      <div class="msg" id="certMsg" role="status" style="color:#ffd3ee"></div>
     </div>
     <img id="certImg" alt="Certificate preview">
   </div>
@@ -274,19 +343,33 @@ const done=()=>me&&users[me]?new Set(users[me].done||[]):new Set();
 
 $('#hrs').textContent=M.reduce((a,m)=>a+m.h,0);
 
-/* helix */
+/* helix (animated wave) */
 const hx=$('#helix');
-let h='';const pairs=[['A','T'],['G','C'],['T','A'],['C','G']];
-const N=14;
-for(let i=0;i<N;i++){
- const x=30+i*(540/(N-1)),ph=i*0.62,y1=180+120*Math.sin(ph),y2=180-120*Math.sin(ph),front=Math.cos(ph)>0;
- const p=pairs[i%4];
- h+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${(y1+y2)/2}" stroke="#f3ead6" stroke-width="5" opacity="${front?1:.45}"/><line x1="${x}" y1="${(y1+y2)/2}" x2="${x}" y2="${y2}" stroke="#b39b6c" stroke-width="5" opacity="${front?1:.45}"/>`;
- if(Math.abs(y1-y2)>60)h+=`<text x="${x+7}" y="${y1+(y1<y2?18:-8)}" fill="#f3ead6" font-size="14" font-weight="700">${p[0]}</text><text x="${x+7}" y="${y2+(y2<y1?18:-8)}" fill="#f3ead6" font-size="14" font-weight="700">${p[1]}</text>`;
+const pairs=[['A','T'],['G','C'],['T','A'],['C','G']];
+const N=14,STEP=540/(N-1);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const yAt=(x,s,t)=>180+s*110*Math.sin((x-30)/STEP*0.62+t)+14*Math.sin(x/85-t*1.4);
+const defs=`<defs><linearGradient id="hs1" x1="0" x2="1"><stop offset="0" stop-color="#f6f0ff"/><stop offset="1" stop-color="#ff9ad5"/></linearGradient><linearGradient id="hs2" x1="0" x2="1"><stop offset="0" stop-color="#b88cff"/><stop offset="1" stop-color="#7fd8ff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+function drawHelix(t){
+ let h='';
+ for(let i=0;i<N;i++){
+  const x=30+i*STEP,ph=i*0.62+t,y1=yAt(x,1,t),y2=yAt(x,-1,t),front=Math.cos(ph)>0,p=pairs[i%4],m=(y1+y2)/2;
+  h+=`<line x1="${x}" y1="${y1.toFixed(1)}" x2="${x}" y2="${m.toFixed(1)}" stroke="#ff9ad5" stroke-width="5" stroke-linecap="round" opacity="${front?1:.4}"/><line x1="${x}" y1="${m.toFixed(1)}" x2="${x}" y2="${y2.toFixed(1)}" stroke="#b88cff" stroke-width="5" stroke-linecap="round" opacity="${front?1:.4}"/>`;
+  if(Math.abs(y1-y2)>60)h+=`<text x="${x+7}" y="${(y1+(y1<y2?18:-8)).toFixed(1)}" fill="#f6f0ff" font-size="14" font-weight="700">${p[0]}</text><text x="${x+7}" y="${(y2+(y2<y1?18:-8)).toFixed(1)}" fill="#f6f0ff" font-size="14" font-weight="700">${p[1]}</text>`;
+ }
+ const path=sg=>{let d='';for(let x=0;x<=600;x+=6)d+=(x?'L':'M')+x+' '+yAt(x,sg,t).toFixed(1);return d};
+ hx.innerHTML=defs+`<path d="${path(-1)}" fill="none" stroke="url(#hs2)" stroke-width="7" stroke-linecap="round" opacity=".85" filter="url(#glow)"/>`+h+`<path d="${path(1)}" fill="none" stroke="url(#hs1)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>`+
+ `<text x="410" y="24" fill="#dccff0" font-size="14" font-style="italic">sugar-phosphate backbone</text><text x="40" y="354" fill="#dccff0" font-size="14" font-style="italic">base pairs: A–T, G–C</text>`;
 }
-const path=s=>{let d='';for(let x=0;x<=600;x+=6){const ph=(x-30)/(540/(N-1))*0.62;d+=(x?'L':'M')+x+' '+(180+s*120*Math.sin(ph)).toFixed(1)}return d};
-hx.innerHTML=`<path d="${path(1)}" fill="none" stroke="#f3ead6" stroke-width="7" stroke-linecap="round"/><path d="${path(-1)}" fill="none" stroke="#cdb383" stroke-width="7" stroke-linecap="round" opacity=".8"/>`+h+
- `<text x="420" y="30" fill="#d9cfb8" font-size="14">sugar-phosphate backbone</text><text x="40" y="350" fill="#d9cfb8" font-size="14">base pairs: A–T, G–C</text>`;
+let helixOn=true;
+new IntersectionObserver(e=>{helixOn=e[0].isIntersecting}).observe(hx);
+(function loop(ts){if(helixOn&&!RM.matches)drawHelix(ts/1000*0.9);requestAnimationFrame(loop)})(0);
+drawHelix(0);
+
+/* title reveal */
+{const t=$('#sessTitle'),txt=t.textContent;t.setAttribute('aria-label',txt);
+ t.innerHTML=[...txt].map((c,i)=>`<span aria-hidden="true" style="--i:${i};--w:${txt.length}em">${c===' '?'&nbsp;':c}</span>`).join('');
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){t.classList.add('in');o.disconnect()}},{threshold:.6}).observe(t);}
 
 /* tabs + grid */
 function renderTabs(){
@@ -301,8 +384,36 @@ function renderGrid(){
   <ul>${m.tags.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="foot"><span>${m.h} hours</span><button data-id="${m.id}">${d.has(m.id)?'Completed ✓':'Mark complete'}</button></div>
  </article>`).join('');
+ renderDots();
 }
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;renderTabs();renderGrid()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;renderTabs();renderGrid();$('#grid').scrollTo({left:0})});
+
+/* carousel */
+const trk=$('#grid');
+const cardW=()=>{const c=trk.querySelector('.mod');return c?c.offsetWidth+16:300};
+const pages=()=>Math.max(1,Math.ceil((trk.scrollWidth-4)/trk.clientWidth));
+function slide(dir){
+ const max=trk.scrollWidth-trk.clientWidth-2;
+ if(dir>0&&trk.scrollLeft>=max)trk.scrollTo({left:0});
+ else if(dir<0&&trk.scrollLeft<=2)trk.scrollTo({left:trk.scrollWidth});
+ else trk.scrollBy({left:dir*cardW()});
+}
+function renderDots(){
+ const n=pages(),cur=Math.round(trk.scrollLeft/Math.max(1,trk.scrollWidth-trk.clientWidth)*(n-1))||0;
+ $('#dots').innerHTML=n<2?'':Array.from({length:n},(_,i)=>`<button data-p="${i}" aria-label="Page ${i+1}" aria-current="${i===cur}"></button>`).join('');
+}
+$('#cPrev').onclick=()=>slide(-1);$('#cNext').onclick=()=>slide(1);
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=pages();trk.scrollTo({left:(trk.scrollWidth-trk.clientWidth)*(+b.dataset.p)/Math.max(1,n-1)})});
+trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();slide(1)}if(e.key==='ArrowLeft'){e.preventDefault();slide(-1)}});
+let dotT;trk.addEventListener('scroll',()=>{clearTimeout(dotT);dotT=setTimeout(renderDots,80)});
+addEventListener('resize',renderDots);
+let paused=false,carVis=false;
+const car=$('.carousel');
+car.addEventListener('mouseenter',()=>paused=true);car.addEventListener('mouseleave',()=>paused=false);
+car.addEventListener('focusin',()=>paused=true);car.addEventListener('focusout',()=>paused=false);
+trk.addEventListener('touchstart',()=>paused=true,{passive:true});trk.addEventListener('touchend',()=>setTimeout(()=>paused=false,4000));
+new IntersectionObserver(e=>{carVis=e[0].isIntersecting}).observe(car);
+setInterval(()=>{if(!paused&&carVis&&!RM.matches&&!document.hidden)slide(1)},3500);
 $('#grid').addEventListener('click',e=>{
  const b=e.target.closest('button[data-id]');if(!b)return;
  if(!me){location.hash='account';$('#authMsg').textContent='Sign in first to track your sessions.';$('#email').focus();return}
@@ -357,24 +468,24 @@ $('#plans').addEventListener('change',renderPay);$('#methods').addEventListener(
 const cv=document.createElement('canvas');cv.width=1600;cv.height=1130;
 function drawCert(name,complete){
  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
- c.fillStyle='#f8f2e4';c.fillRect(0,0,W,H);
- c.strokeStyle='#121110';c.lineWidth=18;c.strokeRect(40,40,W-80,H-80);
- c.strokeStyle='#8c6d3b';c.lineWidth=3;c.strokeRect(78,78,W-156,H-156);
+ c.fillStyle='#fbf8ff';c.fillRect(0,0,W,H);
+ c.strokeStyle='#3d1663';c.lineWidth=18;c.strokeRect(40,40,W-80,H-80);
+ c.strokeStyle='#a0369b';c.lineWidth=3;c.strokeRect(78,78,W-156,H-156);
  c.lineWidth=5;
- for(const s of [1,-1]){c.beginPath();for(let x=180;x<=W-180;x+=8){const y=980+s*28*Math.sin((x-180)/70);x===180?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle=s>0?'#121110':'#8c6d3b';c.stroke()}
- c.textAlign='center';c.fillStyle='#8c6d3b';
+ for(const s of [1,-1]){c.beginPath();for(let x=180;x<=W-180;x+=8){const y=980+s*28*Math.sin((x-180)/70);x===180?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle=s>0?'#3d1663':'#a0369b';c.stroke()}
+ c.textAlign='center';c.fillStyle='#a0369b';
  c.font='600 40px Literata, Georgia, serif';c.fillText('Helix Academy',W/2,220);
- c.fillStyle='#141210';c.font='700 84px Literata, Georgia, serif';c.fillText('Certificate of Completion',W/2,340);
- c.font='400 34px Literata, Georgia, serif';c.fillStyle='#5c5546';c.fillText('This certifies that',W/2,450);
- c.fillStyle='#121110';c.font='italic 700 76px Literata, Georgia, serif';c.fillText(name||'Your name',W/2,560);
- c.fillStyle='#141210';c.fillRect(W/2-380,590,760,2);
- c.fillStyle='#5c5546';c.font='400 32px Literata, Georgia, serif';
+ c.fillStyle='#1d1430';c.font='700 84px Literata, Georgia, serif';c.fillText('Certificate of Completion',W/2,340);
+ c.font='400 34px Literata, Georgia, serif';c.fillStyle='#5d5472';c.fillText('This certifies that',W/2,450);
+ c.fillStyle='#3d1663';c.font='italic 700 76px Literata, Georgia, serif';c.fillText(name||'Your name',W/2,560);
+ c.fillStyle='#1d1430';c.fillRect(W/2-380,590,760,2);
+ c.fillStyle='#5d5472';c.font='400 32px Literata, Georgia, serif';
  c.fillText('has successfully completed all 28 sessions of the',W/2,670);
- c.fillStyle='#141210';c.font='600 40px Literata, Georgia, serif';c.fillText('Bioinformatics Studies Programme',W/2,730);
- c.fillStyle='#5c5546';c.font='400 28px Literata, Georgia, serif';
+ c.fillStyle='#1d1430';c.font='600 40px Literata, Georgia, serif';c.fillText('Bioinformatics Studies Programme',W/2,730);
+ c.fillStyle='#5d5472';c.font='400 28px Literata, Georgia, serif';
  const t=new Date();c.fillText(`${M.reduce((a,m)=>a+m.h,0)} study hours · Issued ${t.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}`,W/2,800);
  c.fillText('Certificate ID '+(me?('HX-'+t.getFullYear()+'-'+Math.abs([...me].reduce((a,ch)=>(a*33+ch.charCodeAt(0))|0,7)).toString(36).toUpperCase()):'HX-PREVIEW'),W/2,850);
- if(!complete){c.save();c.translate(W/2,H/2);c.rotate(-0.35);c.fillStyle='rgba(18,17,16,.08)';c.font='700 200px Literata, Georgia, serif';c.fillText('PREVIEW',0,60);c.restore()}
+ if(!complete){c.save();c.translate(W/2,H/2);c.rotate(-0.35);c.fillStyle='rgba(91,42,134,.10)';c.font='700 200px Literata, Georgia, serif';c.fillText('PREVIEW',0,60);c.restore()}
  $('#certImg').src=cv.toDataURL('image/png');
 }
 let dl=null;
