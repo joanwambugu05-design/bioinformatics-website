@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--soft:light-dark(#4a5263,#a9b1c2);--line:light-dark(#dde2ea,#273040);--card:light-dark(#f5f7fa,#161b23);--blue:#0b4f8a;--deep:light-dark(#0b4f8a,#0a2440);--red:#c1121f;--redt:light-dark(#c1121f,#ff5a63)}
+:root{color-scheme:light dark;--cream:#f3ead6;--black:#121110;--bg:light-dark(#f8f2e4,#0d0c0b);--ink:light-dark(#141210,#f3ead6);--soft:light-dark(#5c5546,#b9ae96);--line:light-dark(#ddd2b9,#2f2b24);--card:light-dark(#efe5cf,#181614);--acc:light-dark(#121110,#f3ead6);--acc-ink:light-dark(#f3ead6,#121110);--deep:light-dark(#121110,#1b1916);--tan:light-dark(#8c6d3b,#cdb383)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -20,16 +20,16 @@ a{color:inherit}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 button,input,select{font:inherit;font-size:16px}
-button{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:600;cursor:pointer}
 button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
 input{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .muted{color:var(--soft);font-size:14px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--cream);border-bottom:1px solid #2f2b24;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
 nav b{font-size:19px;margin-right:auto;display:flex;align-items:center;gap:8px}
 nav .links{display:flex;gap:18px;overflow-x:auto}
 nav .links a{text-decoration:none;font-size:15px;opacity:.9;flex:none}
@@ -37,38 +37,37 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 #who{font-size:14px;opacity:.9}
 
 /* hero */
-.hero{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.hero p{font-size:18px;color:#d6e4f3}
+.hero{background:var(--deep);color:var(--cream);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero p{font-size:18px;color:#d9cfb8}
 .hero .stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
-.hero .stats div{font-size:14px;color:#c4d6ea}
-.hero .stats strong{display:block;font-size:32px;color:#fff;line-height:1.1}
+.hero .stats div{font-size:14px;color:#cbbfa5}
+.hero .stats strong{display:block;font-size:32px;color:var(--cream);line-height:1.1}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .ghost{color:#fff}
+.hero button,.cert button{background:var(--cream);color:var(--black)}
+.hero .ghost,.cert .ghost{background:transparent;color:var(--cream)}
 #helix{width:100%;height:auto;display:block}
 @media(max-width:820px){.hero{grid-template-columns:1fr}}
 
 /* tracks */
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 22px;padding-bottom:4px}
 .tabs button{flex:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
 .mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
-.mod .tr{font-size:13px;color:var(--redt);font-weight:600}
+.mod .tr{font-size:13px;color:var(--tan);letter-spacing:.02em;font-weight:600}
 .mod p{font-size:15px;color:var(--soft);margin:.2em 0 .7em}
 .mod ul{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .mod li{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;background:var(--bg)}
 .mod .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
-.mod .foot button{min-height:40px;padding:0 14px;font-size:14px;background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
-:root[data-theme=dark] .mod .foot button{color:#7fb6ea;border-color:#7fb6ea}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mod .foot button{color:#7fb6ea;border-color:#7fb6ea}}
-.mod.done{border-color:var(--red)}
-.mod.done .foot button{background:var(--red);border-color:var(--red);color:#fff}
+.mod .foot button{min-height:40px;padding:0 14px;font-size:14px;background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.mod.done{border-color:var(--acc)}
+.mod.done .foot button{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 
 /* path */
 .path{background:var(--card)}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
-.steps div{border-top:4px solid var(--blue);padding-top:10px}
-.steps div:last-child{border-color:var(--red)}
+.steps div{border-top:4px solid var(--acc);padding-top:10px}
+.steps div:last-child{border-color:var(--tan)}
 .steps strong{display:block;font-size:17px}
 .steps span{font-size:14px;color:var(--soft)}
 @media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
@@ -79,35 +78,34 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg)}
 .switch{display:flex;gap:6px;margin-bottom:6px}
 .switch button{flex:1;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
-.switch button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.msg{min-height:1.5em;font-size:14px;margin-top:10px;color:var(--redt)}
+.switch button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.msg{min-height:1.5em;font-size:14px;margin-top:10px;color:var(--tan)}
 .bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
-.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 @media(max-width:560px){.plans{grid-template-columns:1fr}}
 .plan{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--card)}
-.plan:has(input:checked){border-color:var(--red)}
+.plan:has(input:checked){border-color:var(--acc)}
 .plan input{width:auto;min-height:0;margin:0 6px 0 0}
 .plan strong{display:block;font-size:26px;margin-top:6px}
 .methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
 @media(max-width:480px){.methods{grid-template-columns:1fr}}
 .meth{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:56px}
-.meth:has(input:checked){border-color:var(--blue);background:var(--card)}
+.meth:has(input:checked){border-color:var(--acc);background:var(--card)}
 .meth input{width:auto;min-height:0}
 .meth svg{flex:none}
 .meth small{display:block;color:var(--soft);font-size:13px}
 #payinfo{background:var(--card);border-radius:10px;padding:14px;font-size:15px}
 
 /* certificate */
-.cert{background:var(--deep);color:#fff}
+.cert{background:var(--deep);color:var(--cream)}
 .cert .two{align-items:center}
-.cert p{color:#d6e4f3}
-.cert input{background:#fff;color:#10131a;border-color:#fff}
-.cert label{color:#fff}
+.cert p{color:#d9cfb8}
+.cert input{background:var(--cream);color:var(--black);border-color:var(--cream)}
+.cert label{color:var(--cream)}
 #certImg{width:100%;border-radius:8px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .cert .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.cert .ghost{color:#fff}
-footer{background:#081a2e;color:#b9c7d8;font-size:14px}
+footer{background:#0a0908;color:#b9ae96;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
 </style>
@@ -115,7 +113,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <body>
 
 <nav>
-  <b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2c0 6 12 6 12 12s-12 4-12 8M18 2c0 6-12 6-12 12s12 4 12 8"/><path d="M8 6h8M8 18h8" stroke="#ff5a63"/></svg>Helix Academy</b>
+  <b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3ead6" stroke-width="2"><path d="M6 2c0 6 12 6 12 12s-12 4-12 8M18 2c0 6-12 6-12 12s12 4 12 8"/><path d="M8 6h8M8 18h8" stroke="#cdb383"/></svg>Helix Academy</b>
   <div class="links">
     <a href="#sessions">Sessions</a><a href="#path">Learning path</a><a href="#account">Sign in</a><a href="#payment">Payment</a><a href="#certificate">Certificate</a>
   </div>
@@ -213,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <button id="dlBtn" disabled>Download certificate (PNG)</button>
         <button class="ghost" id="demoBtn">Mark all complete (demo)</button>
       </div>
-      <div class="msg" id="certMsg" role="status" style="color:#ffd6d9"></div>
+      <div class="msg" id="certMsg" role="status" style="color:#f3ead6"></div>
     </div>
     <img id="certImg" alt="Certificate preview">
   </div>
@@ -283,12 +281,12 @@ const N=14;
 for(let i=0;i<N;i++){
  const x=30+i*(540/(N-1)),ph=i*0.62,y1=180+120*Math.sin(ph),y2=180-120*Math.sin(ph),front=Math.cos(ph)>0;
  const p=pairs[i%4];
- h+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${(y1+y2)/2}" stroke="#ff5a63" stroke-width="5" opacity="${front?1:.45}"/><line x1="${x}" y1="${(y1+y2)/2}" x2="${x}" y2="${y2}" stroke="#7fb6ea" stroke-width="5" opacity="${front?1:.45}"/>`;
- if(Math.abs(y1-y2)>60)h+=`<text x="${x+7}" y="${y1+(y1<y2?18:-8)}" fill="#fff" font-size="14" font-weight="700">${p[0]}</text><text x="${x+7}" y="${y2+(y2<y1?18:-8)}" fill="#fff" font-size="14" font-weight="700">${p[1]}</text>`;
+ h+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${(y1+y2)/2}" stroke="#f3ead6" stroke-width="5" opacity="${front?1:.45}"/><line x1="${x}" y1="${(y1+y2)/2}" x2="${x}" y2="${y2}" stroke="#b39b6c" stroke-width="5" opacity="${front?1:.45}"/>`;
+ if(Math.abs(y1-y2)>60)h+=`<text x="${x+7}" y="${y1+(y1<y2?18:-8)}" fill="#f3ead6" font-size="14" font-weight="700">${p[0]}</text><text x="${x+7}" y="${y2+(y2<y1?18:-8)}" fill="#f3ead6" font-size="14" font-weight="700">${p[1]}</text>`;
 }
 const path=s=>{let d='';for(let x=0;x<=600;x+=6){const ph=(x-30)/(540/(N-1))*0.62;d+=(x?'L':'M')+x+' '+(180+s*120*Math.sin(ph)).toFixed(1)}return d};
-hx.innerHTML=`<path d="${path(1)}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="${path(-1)}" fill="none" stroke="#cfe2f5" stroke-width="7" stroke-linecap="round" opacity=".8"/>`+h+
- `<text x="420" y="30" fill="#cfe2f5" font-size="14">sugar-phosphate backbone</text><text x="40" y="350" fill="#cfe2f5" font-size="14">base pairs: A–T, G–C</text>`;
+hx.innerHTML=`<path d="${path(1)}" fill="none" stroke="#f3ead6" stroke-width="7" stroke-linecap="round"/><path d="${path(-1)}" fill="none" stroke="#cdb383" stroke-width="7" stroke-linecap="round" opacity=".8"/>`+h+
+ `<text x="420" y="30" fill="#d9cfb8" font-size="14">sugar-phosphate backbone</text><text x="40" y="350" fill="#d9cfb8" font-size="14">base pairs: A–T, G–C</text>`;
 
 /* tabs + grid */
 function renderTabs(){
@@ -359,24 +357,24 @@ $('#plans').addEventListener('change',renderPay);$('#methods').addEventListener(
 const cv=document.createElement('canvas');cv.width=1600;cv.height=1130;
 function drawCert(name,complete){
  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
- c.fillStyle='#fff';c.fillRect(0,0,W,H);
- c.strokeStyle='#0b4f8a';c.lineWidth=18;c.strokeRect(40,40,W-80,H-80);
- c.strokeStyle='#c1121f';c.lineWidth=3;c.strokeRect(78,78,W-156,H-156);
+ c.fillStyle='#f8f2e4';c.fillRect(0,0,W,H);
+ c.strokeStyle='#121110';c.lineWidth=18;c.strokeRect(40,40,W-80,H-80);
+ c.strokeStyle='#8c6d3b';c.lineWidth=3;c.strokeRect(78,78,W-156,H-156);
  c.lineWidth=5;
- for(const s of [1,-1]){c.beginPath();for(let x=180;x<=W-180;x+=8){const y=980+s*28*Math.sin((x-180)/70);x===180?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle=s>0?'#0b4f8a':'#c1121f';c.stroke()}
- c.textAlign='center';c.fillStyle='#0b4f8a';
+ for(const s of [1,-1]){c.beginPath();for(let x=180;x<=W-180;x+=8){const y=980+s*28*Math.sin((x-180)/70);x===180?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle=s>0?'#121110':'#8c6d3b';c.stroke()}
+ c.textAlign='center';c.fillStyle='#8c6d3b';
  c.font='600 40px Literata, Georgia, serif';c.fillText('Helix Academy',W/2,220);
- c.fillStyle='#10131a';c.font='700 84px Literata, Georgia, serif';c.fillText('Certificate of Completion',W/2,340);
- c.font='400 34px Literata, Georgia, serif';c.fillStyle='#4a5263';c.fillText('This certifies that',W/2,450);
- c.fillStyle='#c1121f';c.font='700 76px Literata, Georgia, serif';c.fillText(name||'Your name',W/2,560);
- c.fillStyle='#10131a';c.fillRect(W/2-380,590,760,2);
- c.fillStyle='#4a5263';c.font='400 32px Literata, Georgia, serif';
+ c.fillStyle='#141210';c.font='700 84px Literata, Georgia, serif';c.fillText('Certificate of Completion',W/2,340);
+ c.font='400 34px Literata, Georgia, serif';c.fillStyle='#5c5546';c.fillText('This certifies that',W/2,450);
+ c.fillStyle='#121110';c.font='italic 700 76px Literata, Georgia, serif';c.fillText(name||'Your name',W/2,560);
+ c.fillStyle='#141210';c.fillRect(W/2-380,590,760,2);
+ c.fillStyle='#5c5546';c.font='400 32px Literata, Georgia, serif';
  c.fillText('has successfully completed all 28 sessions of the',W/2,670);
- c.fillStyle='#10131a';c.font='600 40px Literata, Georgia, serif';c.fillText('Bioinformatics Studies Programme',W/2,730);
- c.fillStyle='#4a5263';c.font='400 28px Literata, Georgia, serif';
+ c.fillStyle='#141210';c.font='600 40px Literata, Georgia, serif';c.fillText('Bioinformatics Studies Programme',W/2,730);
+ c.fillStyle='#5c5546';c.font='400 28px Literata, Georgia, serif';
  const t=new Date();c.fillText(`${M.reduce((a,m)=>a+m.h,0)} study hours · Issued ${t.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}`,W/2,800);
  c.fillText('Certificate ID '+(me?('HX-'+t.getFullYear()+'-'+Math.abs([...me].reduce((a,ch)=>(a*33+ch.charCodeAt(0))|0,7)).toString(36).toUpperCase()):'HX-PREVIEW'),W/2,850);
- if(!complete){c.save();c.translate(W/2,H/2);c.rotate(-0.35);c.fillStyle='rgba(193,18,31,.13)';c.font='700 200px Literata, Georgia, serif';c.fillText('PREVIEW',0,60);c.restore()}
+ if(!complete){c.save();c.translate(W/2,H/2);c.rotate(-0.35);c.fillStyle='rgba(18,17,16,.08)';c.font='700 200px Literata, Georgia, serif';c.fillText('PREVIEW',0,60);c.restore()}
  $('#certImg').src=cv.toDataURL('image/png');
 }
 let dl=null;
